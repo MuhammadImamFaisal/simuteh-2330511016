@@ -1,0 +1,6 @@
+ambang,presisi sakit,recall sakit,FP (sehat dituduh sakit),FN (sakit terlewat)
+-1.0,0.667,1.0,20,0
+-0.5,0.684,0.975,18,1
+0.0,0.725,0.925,14,3
+0.5,0.744,0.725,10,11
+1.0,0.895,0.425,2,23

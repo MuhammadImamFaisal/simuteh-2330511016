@@ -1,0 +1,7 @@
+set fitur,KNN k=5,simpangan KNN,SVM RBF (grid),parameter SVM
+terpilih P9 (6),0.883,0.032,0.905,"{'C': 10, 'gamma': 1}"
+semua (54),0.698,0.061,0.8,"{'C': 10, 'gamma': 0.01}"
+histogram hue (16),0.659,0.048,0.871,"{'C': 100, 'gamma': 0.1}"
+tekstur GLCM + LBP (14),0.52,0.029,0.627,"{'C': 100, 'gamma': 0.1}"
+bentuk (12),0.331,0.06,0.375,"{'C': 10, 'gamma': 0.01}"
+warna rerata (4),0.348,0.081,0.348,"{'C': 1, 'gamma': 1}"

@@ -1,6 +1,9 @@
-opencv-python==4.12.0
+opencv-python==4.12.0.88
 numpy==2.2.6
 matplotlib==3.10.7
 scikit-image==0.26.0
 pandas==3.0.3
 Pillow==12.0.0
+scikit-learn>=1.5
+joblib>=1.3
+tensorflow>=2.16   # hanya untuk P12 (atau jalankan P12 di Google Colab)

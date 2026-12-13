@@ -1,3 +1,8 @@
 __pycache__/
 .venv/
 .ipynb_checkpoints/
+
+# dataset tahap 2 (P11-P12) dibangkitkan ulang dari SEED oleh src/buat_dataset_tahap2.py
+data/tahap2/
+data/tahap2_ulang/
+*.keras

@@ -1,0 +1,7 @@
+fitur,model,akurasi bagi acak,akurasi bagi per daun,selisih (palsu)
+semua (54),KNN k=1,0.736,0.681,0.056
+semua (54),SVM RBF,0.701,0.681,0.021
+bentuk (12),KNN k=1,0.472,0.431,0.042
+bentuk (12),SVM RBF,0.458,0.389,0.069
+terpilih P9 (6),KNN k=1,0.882,0.84,0.042
+terpilih P9 (6),SVM RBF,0.931,0.931,0.0

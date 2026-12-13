@@ -1,7 +1,8 @@
-# SIMUTEH - Pemeriksaan Mutu Daun Teh (P1-P6)
+# SIMUTEH - Pemeriksaan Mutu Daun Teh (Portofolio P1-P12)
 
 Sistem Pemeriksaan Mutu Daun Teh berbasis citra untuk kelompok tani teh rakyat di Kabupaten Sukabumi.
-Repository ini memuat tahap **akuisisi** dan **praproses** (Pertemuan 1-4) mata kuliah Computer Vision.
+Repository ini memuat seluruh praktikum Computer Vision: akuisisi dan praproses (P1-P4), deteksi tepi dan morfologi (P5-P6),
+segmentasi (P7), ekstraksi fitur (P9), transformasi geometri (P10), klasifikasi KNN/SVM (P11), serta CNN dan transfer learning (P12).
 
 - **Nama / NIM:** Muhammad Imam Faisal / 2330511016
 - **SEED dataset:** `1016` (4 digit terakhir NIM)
@@ -11,9 +12,12 @@ Repository ini memuat tahap **akuisisi** dan **praproses** (Pertemuan 1-4) mata 
 
 ```
 data/sintetis/   dataset sintetis hasil skrip (jangan diubah manual)
-notebook/        B1..B5 (P1-P4), P5_tepi, P6_morfologi
-src/             buat_dataset_sintetis.py, utils_cv.py, praproses.py, utils_tepi.py, bercak.py
-hasil/           gambar, tabel .csv, param_praproses.json, param_bercak.json
+data/tahap2/      dataset tahap 2 (300 daun) dan tahap2_ulang/ (144 foto ulang), dibangkitkan ulang dari SEED, tidak di-commit
+notebook/        B1..B5 (P1-P4), P5_tepi, P6_morfologi, P7_segmentasi, P9_ekstraksi_fitur,
+                 P10_transformasi_geometri, P11_klasifikasi_knn_svm, P12_cnn_transfer_learning
+src/             buat_dataset_sintetis.py, buat_dataset_tahap2.py, utils_cv.py, praproses.py, utils_tepi.py,
+                 bercak.py, segmentasi.py, fitur.py, geometri.py
+hasil/           gambar, tabel .csv, parameter (.json), model P11 (.joblib), Kode_Pxx_NIM.zip tiap notebook
 laporan/         laporan PDF dan slide PPTX  
 ```
 
@@ -28,8 +32,11 @@ laporan/         laporan PDF dan slide PPTX
    python src/buat_dataset_sintetis.py
    ```
    Hasilnya 60 citra di `data/sintetis/`.
-3. Buka notebook di folder `notebook/` dan jalankan berurutan B1 sampai B5
-   (Restart & Run All). Semua hasil tersimpan di `hasil/`.
+3. Buka notebook di folder `notebook/` dan jalankan berurutan (Restart & Run All):
+   B1-B5, P5, P6, P7, P9, P10, P11, P12. Urutan penting: P11 memakai fitur terpilih P9,
+   dan P12 memakai pembagian data serta model P11. Dataset tahap 2 dibuat otomatis oleh P11.
+   P12 membutuhkan TensorFlow (`pip install tensorflow`) atau dapat dijalankan di Google Colab.
+   Semua hasil tersimpan di `hasil/`, dan sel terakhir tiap notebook membuat `hasil/Kode_Pxx_2330511016.zip`.
 
 ## Rangkaian Praproses (src/praproses.py)
 
@@ -103,3 +110,31 @@ print(h["kelas"], h["persen_bercak"], h["jumlah_bercak"])   # juga: mask_daun, m
 
 Parameter final (`hasil/param_bercak.json`): kanal R, k = 4, SE elips 5 (opening dan closing), luas_min 40 px,
 bulat_min 0,5, rasio_maks 1,8, batas kelas 0,1% (ringan) dan 1,2% (berat), 0,4375 mm/piksel.
+
+
+## P7-P12 (tag v0.4-segmentasi, v0.5-fitur, v0.6-geometri, v0.7-klasifikasi, v0.8-cnn)
+
+| Pertemuan | Notebook | Modul | Temuan utama |
+|---|---|---|---|
+| P7 Segmentasi | `P7_segmentasi.ipynb` | `segmentasi.py` | Daun: Otsu kanal a* dirapikan, IoU 0,995 (P6: 0,974; kontras rendah 0,894 -> 0,989). Bercak: top-hat + MAD 4, Dice 0,712. Galat persen bercak 0,689 -> 0,593. Watershed menggeser bias jumlah bercak berat -1,3 -> -0,6 tetapi memecah berlebih, tidak dipakai bawaan. |
+| P9 Ekstraksi fitur | `P9_ekstraksi_fitur.ipynb` | `fitur.py` | 54 fitur (bentuk 12, warna 24, tekstur 14, bercak 4). Fitur terpilih (rasio Fisher minimum + korelasi): rerata_luas_bercak, jumlah_bercak, persen_bercak, persen_kuning, hue_b01, simpang_R. Bentuk, tekstur, dan rerata warna tidak membedakan mutu. |
+| P10 Geometri | `P10_transformasi_geometri.ipynb` | `geometri.py` | Uji rasio 0,75 + RANSAC: pasangan salah 19,8% -> 0%, galat reproyeksi 0,96 px. Penjajaran dipakai hanya bila inlier >= 30 dan rasio >= 50%. Normalisasi daun potong-putar-128x128 untuk CNN. |
+| P11 KNN dan SVM | `P11_klasifikasi_knn_svm.ipynb` | `buat_dataset_tahap2.py` | Dataset tahap 2: 300 daun, bagi 180/60/60. SVM RBF (C=10, gamma=1), 6 fitur terpilih: F1 makro uji 0,899, P1-P10 0,917. Kekeliruan: bercak palsu pada daun sehat gelap/kontras rendah. |
+| P12 CNN | `P12_cnn_transfer_learning.ipynb` | - | CNN sederhana (103.395 parameter), augmentasi, MobileNetV2 (kepala 3.843 parameter + fine-tuning), dibandingkan dengan SVM P11 pada data uji yang sama. |
+
+## Status Portofolio
+
+| Pertemuan | Status |
+|---|---|
+| P1-P4 | Selesai (laporan, slide, notebook B1-B5) |
+| P5-P6 | Selesai (laporan, slide, notebook P5-P6) |
+| P7, P9, P10, P11 | Selesai, notebook dijalankan dari awal tanpa galat |
+| P12 | Lihat catatan di notebook bila ada bagian yang belum selesai |
+
+## Pemakaian Bantuan AI
+
+Kode dari sumber lain dan bantuan AI boleh dipakai bila dipahami dan disebutkan sumbernya. Pada P7-P12, asisten AI (Claude)
+membantu menyusun kerangka notebook dan modul `src/` (segmentasi, fitur, geometri, dataset tahap 2), menulis kode langkah
+praktikum dan TUGAS, memeriksa lembar hitung dengan kode, dan menyusun draf Jawaban Analisis berdasarkan keluaran notebook.
+Saya menjalankan seluruh notebook dengan SEED 1016, memeriksa kesesuaian angka, dan mempelajari kode serta jawabannya.
+Rujukan materi: bahan ajar dan slide Computer Vision P7-P12 (Asriyanik, M.T.), dokumentasi OpenCV, scikit-image, scikit-learn, dan Keras.
