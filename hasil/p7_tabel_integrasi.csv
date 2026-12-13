@@ -1,0 +1,4 @@
+rangkaian,IoU daun rerata,IoU daun minimum,cakupan bercak oleh mask daun,galat persen,galat jumlah,akurasi aturan kelas
+P6: daun Otsu S + bercak MAD,0.974,0.722,0.955,0.689,0.483,0.95
+P7: daun Otsu a* + bercak MAD,0.995,0.965,0.973,0.642,0.617,0.85
+P7: daun Otsu a* + bercak top-hat,0.995,0.965,0.973,0.593,0.667,0.883
