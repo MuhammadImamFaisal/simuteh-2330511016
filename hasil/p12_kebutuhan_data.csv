@@ -1,0 +1,5 @@
+daun latih per kelas,SVM fitur rekayasa,TL MobileNetV2 (kepala),CNN + augmentasi dari awal
+10,0.899,0.933,0.474
+20,0.867,0.867,0.315
+40,0.899,0.898,0.561
+60,0.899,0.967,0.689

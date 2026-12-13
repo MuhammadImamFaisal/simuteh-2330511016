@@ -118,9 +118,9 @@ bulat_min 0,5, rasio_maks 1,8, batas kelas 0,1% (ringan) dan 1,2% (berat), 0,437
 |---|---|---|---|
 | P7 Segmentasi | `P7_segmentasi.ipynb` | `segmentasi.py` | Daun: Otsu kanal a* dirapikan, IoU 0,995 (P6: 0,974; kontras rendah 0,894 -> 0,989). Bercak: top-hat + MAD 4, Dice 0,712. Galat persen bercak 0,689 -> 0,593. Watershed menggeser bias jumlah bercak berat -1,3 -> -0,6 tetapi memecah berlebih, tidak dipakai bawaan. |
 | P9 Ekstraksi fitur | `P9_ekstraksi_fitur.ipynb` | `fitur.py` | 54 fitur (bentuk 12, warna 24, tekstur 14, bercak 4). Fitur terpilih (rasio Fisher minimum + korelasi): rerata_luas_bercak, jumlah_bercak, persen_bercak, persen_kuning, hue_b01, simpang_R. Bentuk, tekstur, dan rerata warna tidak membedakan mutu. |
-| P10 Geometri | `P10_transformasi_geometri.ipynb` | `geometri.py` | Uji rasio 0,75 + RANSAC: pasangan salah 19,8% -> 0%, galat reproyeksi 0,96 px. Penjajaran dipakai hanya bila inlier >= 30 dan rasio >= 50%. Normalisasi daun potong-putar-128x128 untuk CNN. |
+| P10 Geometri | `P10_transformasi_geometri.ipynb` | `geometri.py` | Uji rasio 0,75 + RANSAC: pasangan salah 19,9% -> 0%, galat reproyeksi 0,96 px. Penjajaran dipakai hanya bila inlier >= 30 dan rasio >= 50%. Normalisasi daun potong-putar-128x128 untuk CNN. |
 | P11 KNN dan SVM | `P11_klasifikasi_knn_svm.ipynb` | `buat_dataset_tahap2.py` | Dataset tahap 2: 300 daun, bagi 180/60/60. SVM RBF (C=10, gamma=1), 6 fitur terpilih: F1 makro uji 0,899, P1-P10 0,917. Kekeliruan: bercak palsu pada daun sehat gelap/kontras rendah. |
-| P12 CNN | `P12_cnn_transfer_learning.ipynb` | - | CNN sederhana (103.395 parameter), augmentasi, MobileNetV2 (kepala 3.843 parameter + fine-tuning), dibandingkan dengan SVM P11 pada data uji yang sama. |
+| P12 CNN | `P12_cnn_transfer_learning.ipynb` | - | F1 makro uji: CNN dari awal 0,616 (overfitting), CNN + augmentasi 0,719, TL MobileNetV2 kepala saja (3.843 parameter) 0,932, fine-tuning 0,932, SVM P11 0,899. Pilihan akhir: TL MobileNetV2 kepala saja, didampingi persen dan mask bercak P7 sebagai penjelasan. |
 
 ## Status Portofolio
 
@@ -128,8 +128,9 @@ bulat_min 0,5, rasio_maks 1,8, batas kelas 0,1% (ringan) dan 1,2% (berat), 0,437
 |---|---|
 | P1-P4 | Selesai (laporan, slide, notebook B1-B5) |
 | P5-P6 | Selesai (laporan, slide, notebook P5-P6) |
-| P7, P9, P10, P11 | Selesai, notebook dijalankan dari awal tanpa galat |
-| P12 | Lihat catatan di notebook bila ada bagian yang belum selesai |
+| P7, P9, P10, P11, P12 | Selesai, notebook dijalankan dari awal (Restart & Run All) tanpa galat, semua TUGAS dan Jawaban Analisis terisi |
+
+Catatan: notebook dijalankan di Windows dengan OpenCV 4.12, scikit-learn 1.9, dan TensorFlow 2.22 (CPU). Hasil CNN dapat sedikit berbeda bila dijalankan ulang di mesin lain (pelatihan TensorFlow tidak sepenuhnya deterministik).
 
 ## Pemakaian Bantuan AI
 

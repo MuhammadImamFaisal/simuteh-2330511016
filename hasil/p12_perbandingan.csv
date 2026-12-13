@@ -1,0 +1,6 @@
+model,F1 makro uji,recall ringan uji,F1 P1-P10,parameter dilatih,waktu latih (detik),akurasi latih,akurasi validasi,jurang latih-validasi,epoch
+SVM fitur rekayasa (P11),0.899,0.95,0.917,784,0.03,,,,
+CNN dari awal,0.616,0.5,0.709,103395,8.746,0.867,0.583,0.283,26.0
+CNN + augmentasi,0.719,0.4,0.737,103395,16.977,0.689,0.667,0.022,40.0
+"TL MobileNetV2, kepala saja",0.932,0.85,0.933,3843,29.746,0.961,0.933,0.028,25.0
+"TL MobileNetV2, fine-tuning",0.932,0.85,0.967,1530243,53.842,0.978,0.95,0.028,14.0
