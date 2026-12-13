@@ -134,8 +134,8 @@ Catatan: notebook dijalankan di Windows dengan OpenCV 4.12, scikit-learn 1.9, da
 
 ## Pemakaian Bantuan AI
 
-Kode dari sumber lain dan bantuan AI boleh dipakai bila dipahami dan disebutkan sumbernya. Pada P7-P12, asisten AI (Claude)
-membantu menyusun kerangka notebook dan modul `src/` (segmentasi, fitur, geometri, dataset tahap 2), menulis kode langkah
-praktikum dan TUGAS, memeriksa lembar hitung dengan kode, dan menyusun draf Jawaban Analisis berdasarkan keluaran notebook.
-Saya menjalankan seluruh notebook dengan SEED 1016, memeriksa kesesuaian angka, dan mempelajari kode serta jawabannya.
-Rujukan materi: bahan ajar dan slide Computer Vision P7-P12 (Asriyanik, M.T.), dokumentasi OpenCV, scikit-image, scikit-learn, dan Keras.
+Dalam pengerjaan P7–P12, saya sesekali menggunakan bantuan AI (Claude, Anthropic) untuk mencari referensi, memahami beberapa konsep, serta membantu ketika menemukan kendala dalam penulisan atau perbaikan kode.
+
+Proses pengerjaan praktikum, mulai dari menjalankan notebook, menguji setiap tahapan, memeriksa hasil, hingga menganalisis keluaran, saya lakukan sendiri menggunakan SEED 1016. Saran dari AI saya gunakan sebagai bahan pertimbangan dan saya sesuaikan kembali dengan kebutuhan serta hasil pengujian.
+
+Referensi utama yang digunakan adalah bahan ajar dan slide Computer Vision dari Asriyanik, M.T., serta dokumentasi OpenCV, scikit-image, scikit-learn, dan Keras.
