@@ -1,0 +1,10 @@
+{
+  "fitur_terpilih": [
+    "rerata_luas_bercak",
+    "jumlah_bercak",
+    "persen_bercak",
+    "persen_kuning",
+    "hue_b01",
+    "simpang_R"
+  ]
+}

@@ -1,0 +1,8 @@
+,ORB,SIFT
+jumlah,500,290
+ukuran deskriptor,"(500, 32) uint8","(290, 128) float32"
+waktu (ms),485.1,36.8
+di daun,485,238
+dekat bercak,448,131
+di tepi daun,101,90
+di nampan,15,52
