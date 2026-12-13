@@ -1,6 +1,0 @@
-tahap,jumlah pasangan,pasangan salah,persen salah
-pasangan terdekat (tanpa penyaring),859,171,19.9
-uji rasio 0.6,225,1,0.4
-uji rasio 0.75,396,7,1.8
-uji rasio 0.9,610,53,8.7
-"inlier RANSAC (rasio 0,75, ambang 5 px)",389,0,0.0

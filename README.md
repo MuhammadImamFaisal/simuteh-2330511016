@@ -6,22 +6,23 @@ segmentasi (P7), ekstraksi fitur (P9), transformasi geometri (P10), klasifikasi 
 
 - **Nama / NIM:** Muhammad Imam Faisal / 2330511016
 - **SEED dataset:** `1016` (4 digit terakhir NIM)
-- **Python:** 3.13
+- **Python:** 3.13 (P1-P6, lokal) dan Google Colab (P7-P12)
+- **Tag terbaru:** `v0.8-cnn`
 
 ## Struktur
 
 ```
-data/sintetis/   dataset sintetis hasil skrip (jangan diubah manual)
-data/tahap2/      dataset tahap 2 (300 daun) dan tahap2_ulang/ (144 foto ulang), dibangkitkan ulang dari SEED, tidak di-commit
-notebook/        B1..B5 (P1-P4), P5_tepi, P6_morfologi, P7_segmentasi, P9_ekstraksi_fitur,
-                 P10_transformasi_geometri, P11_klasifikasi_knn_svm, P12_cnn_transfer_learning
-src/             buat_dataset_sintetis.py, buat_dataset_tahap2.py, utils_cv.py, praproses.py, utils_tepi.py,
-                 bercak.py, segmentasi.py, fitur.py, geometri.py
-hasil/           gambar, tabel .csv, parameter (.json), model P11 (.joblib), Kode_Pxx_NIM.zip tiap notebook
-laporan/         laporan PDF dan slide PPTX  
+data/sintetis/          dataset sintetis hasil skrip (jangan diubah manual)
+notebook/               B1..B5 (P1-P4), P5_tepi, P6_morfologi
+Tugas_SIMUTEH_P7-P12/   notebook template dosen P7, P9, P10, P11, P12 (sudah diisi dan dijalankan di Google Colab)
+src/                    buat_dataset_sintetis.py, utils_cv.py, praproses.py, utils_tepi.py, bercak.py
+hasil/                  gambar, tabel .csv, dan parameter (.json) P1-P6
+laporan/                laporan PDF dan slide PPTX
 ```
 
 ## Cara Menjalankan
+
+### P1-P6 (lokal)
 
 1. Pasang pustaka (dari folder utama repository):
    ```
@@ -32,11 +33,19 @@ laporan/         laporan PDF dan slide PPTX
    python src/buat_dataset_sintetis.py
    ```
    Hasilnya 60 citra di `data/sintetis/`.
-3. Buka notebook di folder `notebook/` dan jalankan berurutan (Restart & Run All):
-   B1-B5, P5, P6, P7, P9, P10, P11, P12. Urutan penting: P11 memakai fitur terpilih P9,
-   dan P12 memakai pembagian data serta model P11. Dataset tahap 2 dibuat otomatis oleh P11.
-   P12 membutuhkan TensorFlow (`pip install tensorflow`) atau dapat dijalankan di Google Colab.
-   Semua hasil tersimpan di `hasil/`, dan sel terakhir tiap notebook membuat `hasil/Kode_Pxx_2330511016.zip`.
+3. Buka notebook di folder `notebook/` dan jalankan berurutan (Restart & Run All): B1-B5, P5, P6.
+
+### P7-P12 (Google Colab)
+
+Notebook di folder `Tugas_SIMUTEH_P7-P12/` adalah template praktikum dari dosen. Setiap notebook berdiri sendiri:
+sel Bagian 0 menulis semua modul acuan ke `src/`, membangkitkan dataset dengan SEED 1016, dan membuat folder kerja
+`simuteh-2330511016`. Karena itu notebook ini dijalankan di Google Colab (atau di folder kosong), **bukan** di dalam repository ini.
+
+1. Di Colab: File > Upload notebook.
+2. Khusus P12: Runtime > Change runtime type > T4 GPU.
+3. Runtime > Run all. Sel terakhir mengunduh `Kode_Pxx_2330511016.zip` (isi folder kerja tanpa data).
+
+Notebook di repository ini sudah berisi keluaran hasil Run all, jadi dapat dibaca langsung tanpa dijalankan ulang.
 
 ## Rangkaian Praproses (src/praproses.py)
 
@@ -58,7 +67,7 @@ hasil = praproses(img_bgr)          # parameter bawaan
 hasil = praproses(img_bgr, {"clahe_clip": 1.0})   # ubah sebagian parameter
 ```
 
-## Ringkasan Hasil
+## Ringkasan Hasil P1-P4
 
 - Kanal terbaik untuk memisahkan bercak dari daun: **R** (KB tertinggi di semua kondisi cahaya).
 - Kontras Bercak (KB) kanal R sebelum -> sesudah praproses, 40 citra berbercak:
@@ -74,11 +83,6 @@ hasil = praproses(img_bgr, {"clahe_clip": 1.0})   # ubah sebagian parameter
 - Uji bercak palsu pada 20 citra sehat: keragaman intensitas daun sehat turun pada empat kondisi
   dan hanya naik pada kondisi terang (+7,61%), sehingga kondisi terang paling berisiko memunculkan bercak palsu.
 - Rencana perbaikan: gamma otomatis berdasarkan rerata intensitas dan pengujian clip CLAHE yang lebih rendah.
-
-## Catatan
-
-Dataset bersifat sintetis dan tidak dimaksudkan sebagai acuan diagnosis penyakit tanaman.
-Sebagian kode dibantu alat AI generatif; rinciannya dicantumkan pada bagian refleksi laporan.
 
 ## P5-P6: Deteksi Tepi, Morfologi, dan Analisis Bercak (tag v0.2-tepi, v0.3-morfologi)
 
@@ -111,16 +115,18 @@ print(h["kelas"], h["persen_bercak"], h["jumlah_bercak"])   # juga: mask_daun, m
 Parameter final (`hasil/param_bercak.json`): kanal R, k = 4, SE elips 5 (opening dan closing), luas_min 40 px,
 bulat_min 0,5, rasio_maks 1,8, batas kelas 0,1% (ringan) dan 1,2% (berat), 0,4375 mm/piksel.
 
+## P7-P12: Notebook Template Dosen (folder `Tugas_SIMUTEH_P7-P12/`)
 
-## P7-P12 (tag v0.4-segmentasi, v0.5-fitur, v0.6-geometri, v0.7-klasifikasi, v0.8-cnn)
+| Pertemuan | Notebook | Temuan utama |
+|---|---|---|
+| P7 Segmentasi | `Praktikum_P7_Segmentasi_SIMUTEH.ipynb` | Mask daun terbaik: Otsu kanal S + dirapikan, IoU 0,995 (kondisi terburuk kontras rendah 0,989). Watershed berbasis jarak (jarak_min 5) menurunkan galat jumlah bercak (MAE 0,75 -> 0,35). Rangkaian P7 vs P6: galat jumlah 0,517 -> 0,233, galat persen 0,253 -> 0,191, IoU bercak 0,736 -> 0,771; akurasi kelas tetap 0,917. |
+| P9 Ekstraksi fitur | `Praktikum_P9_Fitur_SIMUTEH.ipynb` | 54 fitur. F_kelas tertinggi: jumlah_bercak (7,11). Rerata warna dikuasai cahaya (rerata_S: F_kondisi 23,1, F_kelas 0,001). HOG lebih mengikuti arah daun daripada kelas (korelasi 0,82 vs 0,03). Fitur terpilih saya: jumlah_bercak, rerata_luas_bercak, persen_kuning, hue01, simpang_H, simpang_R. |
+| P10 Geometri | `Praktikum_P10_Geometri_SIMUTEH.ipynb` | Pelurusan nampan: galat sudut sekitar 2,7 px, IoU daun 0,99; perbaikan kanal S untuk kondisi bayangan: 12/12 berhasil. Penjajaran SIFT 82% -> 100% dengan pola acuan (ORB 60% -> 98%). Syarat mutu tanpa lolos gagal: inlier >= 50 dan rasio >= 0,98. Foto berkala: 3 dari 3 bercak baru terdeteksi. |
+| P11 KNN dan SVM | `Praktikum_P11_Klasifikasi_SIMUTEH.ipynb` | SVM linear C = 1 dengan 6 fitur terpilih: F1 makro CV 0,987, uji tahap 2 0,967, 60 citra P1-P10 0,967. Kebocoran foto ulang: semua fitur + KNN k=1 selisih palsu 0,300. Kekeliruan: bercak palsu kecil di tulang daun pada daun sehat. |
+| P12 CNN | `Praktikum_P12_CNN_SIMUTEH.ipynb` | F1 makro uji: SVM P11 0,967, TL MobileNetV2 fine-tuning 0,917, TL kepala saja 0,901, CNN + augmentasi 0,728, CNN dari awal 0,677. Keputusan: SVM fitur rekayasa sebagai pengklasifikasi utama, TL sebagai pembanding. |
 
-| Pertemuan | Notebook | Modul | Temuan utama |
-|---|---|---|---|
-| P7 Segmentasi | `P7_segmentasi.ipynb` | `segmentasi.py` | Daun: Otsu kanal a* dirapikan, IoU 0,995 (P6: 0,974; kontras rendah 0,894 -> 0,989). Bercak: top-hat + MAD 4, Dice 0,712. Galat persen bercak 0,689 -> 0,593. Watershed menggeser bias jumlah bercak berat -1,3 -> -0,6 tetapi memecah berlebih, tidak dipakai bawaan. |
-| P9 Ekstraksi fitur | `P9_ekstraksi_fitur.ipynb` | `fitur.py` | 54 fitur (bentuk 12, warna 24, tekstur 14, bercak 4). Fitur terpilih (rasio Fisher minimum + korelasi): rerata_luas_bercak, jumlah_bercak, persen_bercak, persen_kuning, hue_b01, simpang_R. Bentuk, tekstur, dan rerata warna tidak membedakan mutu. |
-| P10 Geometri | `P10_transformasi_geometri.ipynb` | `geometri.py` | Uji rasio 0,75 + RANSAC: pasangan salah 19,9% -> 0%, galat reproyeksi 0,96 px. Penjajaran dipakai hanya bila inlier >= 30 dan rasio >= 50%. Normalisasi daun potong-putar-128x128 untuk CNN. |
-| P11 KNN dan SVM | `P11_klasifikasi_knn_svm.ipynb` | `buat_dataset_tahap2.py` | Dataset tahap 2: 300 daun, bagi 180/60/60. SVM RBF (C=10, gamma=1), 6 fitur terpilih: F1 makro uji 0,899, P1-P10 0,917. Kekeliruan: bercak palsu pada daun sehat gelap/kontras rendah. |
-| P12 CNN | `P12_cnn_transfer_learning.ipynb` | - | F1 makro uji: CNN dari awal 0,616 (overfitting), CNN + augmentasi 0,719, TL MobileNetV2 kepala saja (3.843 parameter) 0,932, fine-tuning 0,932, SVM P11 0,899. Pilihan akhir: TL MobileNetV2 kepala saja, didampingi persen dan mask bercak P7 sebagai penjelasan. |
+Tag `v0.4-segmentasi` sampai `v0.7-klasifikasi` menyimpan versi latihan awal P7-P11 (sebelum template dosen tersedia).
+Tag `v0.8-cnn` memuat versi akhir dengan notebook template dosen.
 
 ## Status Portofolio
 
@@ -128,14 +134,17 @@ bulat_min 0,5, rasio_maks 1,8, batas kelas 0,1% (ringan) dan 1,2% (berat), 0,437
 |---|---|
 | P1-P4 | Selesai (laporan, slide, notebook B1-B5) |
 | P5-P6 | Selesai (laporan, slide, notebook P5-P6) |
-| P7, P9, P10, P11, P12 | Selesai, notebook dijalankan dari awal (Restart & Run All) tanpa galat, semua TUGAS dan Jawaban Analisis terisi |
+| P7, P9, P10, P11, P12 | Selesai. Notebook template dosen dijalankan dari awal (Runtime > Run all) di Google Colab tanpa galat; semua TUGAS dan Jawaban Analisis terisi |
 
-Catatan: notebook dijalankan di Windows dengan OpenCV 4.12, scikit-learn 1.9, dan TensorFlow 2.22 (CPU). Hasil CNN dapat sedikit berbeda bila dijalankan ulang di mesin lain (pelatihan TensorFlow tidak sepenuhnya deterministik).
+Catatan:
+- P7, sel persiapan (Bagian 0): baris penulisan SEED ke `buat_dataset_sintetis.py` dipindahkan ke luar blok `if`, karena tanpa itu `bercak_asli()` pada Langkah 4.3 memakai SEED 1234 bila notebook dijalankan untuk kedua kalinya.
+- Hasil CNN dan transfer learning (P12) dapat sedikit berbeda bila dijalankan ulang, karena pelatihan TensorFlow tidak sepenuhnya deterministik.
+- Dataset bersifat sintetis dan tidak dimaksudkan sebagai acuan diagnosis penyakit tanaman.
 
-## Pemakaian Bantuan AI
+# # Pemakaian Bantuan AI
 
-Dalam pengerjaan P7–P12, saya sesekali menggunakan bantuan AI Claude untuk mencari referensi, memahami beberapa konsep, serta membantu ketika menemukan kendala dalam penulisan atau perbaikan kode.
+Dalam pengerjaan praktikum ini, saya memanfaatkan AI (Claude - Anthropic) sebagai alat bantu diskusi, debugging, dan referensi tambahan dalam menyusun struktur kode maupun merapikan tata bahasa analisis. Pada pengerjaan P7–P12, saya menggunakan AI untuk berdiskusi mengenai pendekatan solusi pada sel TUGAS serta memvalidasi pemahaman saya terhadap keluaran notebook. Sementara pada P1–P6, AI dimanfaatkan sebagai sarana brainstorming dalam merancang kerangka modul src/, struktur laporan, dan materi presentasi (rincian penggunaan turut dicantumkan pada bagian refleksi laporan).
 
-Proses pengerjaan praktikum, mulai dari menjalankan notebook, menguji setiap tahapan, memeriksa hasil, hingga menganalisis keluaran, saya lakukan sendiri menggunakan SEED 1016. Saran dari AI saya gunakan sebagai bahan pertimbangan dan saya sesuaikan kembali dengan kebutuhan serta hasil pengujian.
+Seluruh kode pada notebook dieksekusi, diuji, dan disesuaikan secara mandiri menggunakan SEED 1016 (P7–P12 dijalankan pada lingkungan Google Colab). Saya memastikan seluruh angka dan interpretasi pada jawaban analisis sesuai dengan hasil eksekusi aktual di notebook saya, serta mempelajari alur logika setiap baris kode agar memahami konsep Computer Vision yang diterapkan.
 
-Referensi utama yang digunakan adalah bahan ajar dan slide Computer Vision dari Asriyanik, M.T., serta dokumentasi OpenCV, scikit-image, scikit-learn, dan Keras.
+Referensi utama pengerjaan praktikum ini tetap mengacu pada bahan ajar, slide perkuliahan, dan template notebook Computer Vision dari Ibu Asriyanik, M.T., yang dilengkapi dengan dokumentasi resmi OpenCV, scikit-image, scikit-learn, TensorFlow, dan Keras.

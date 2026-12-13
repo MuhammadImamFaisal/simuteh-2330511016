@@ -1,3 +1,0 @@
-class_weight,akurasi,F1 makro,recall sehat,recall ringan,recall berat
-None,0.75,0.72,0.95,0.3,1.0
-balanced,0.867,0.867,0.8,0.8,1.0
