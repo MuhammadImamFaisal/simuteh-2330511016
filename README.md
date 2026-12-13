@@ -117,16 +117,19 @@ bulat_min 0,5, rasio_maks 1,8, batas kelas 0,1% (ringan) dan 1,2% (berat), 0,437
 
 ## P7-P12: Notebook Template Dosen (folder `Tugas_SIMUTEH_P7-P12/`)
 
-| Pertemuan | Notebook | Temuan utama |
-|---|---|---|
-| P7 Segmentasi | `Praktikum_P7_Segmentasi_SIMUTEH.ipynb` | Mask daun terbaik: Otsu kanal S + dirapikan, IoU 0,995 (kondisi terburuk kontras rendah 0,989). Watershed berbasis jarak (jarak_min 5) menurunkan galat jumlah bercak (MAE 0,75 -> 0,35). Rangkaian P7 vs P6: galat jumlah 0,517 -> 0,233, galat persen 0,253 -> 0,191, IoU bercak 0,736 -> 0,771; akurasi kelas tetap 0,917. |
-| P9 Ekstraksi fitur | `Praktikum_P9_Fitur_SIMUTEH.ipynb` | 54 fitur. F_kelas tertinggi: jumlah_bercak (7,11). Rerata warna dikuasai cahaya (rerata_S: F_kondisi 23,1, F_kelas 0,001). HOG lebih mengikuti arah daun daripada kelas (korelasi 0,82 vs 0,03). Fitur terpilih saya: jumlah_bercak, rerata_luas_bercak, persen_kuning, hue01, simpang_H, simpang_R. |
-| P10 Geometri | `Praktikum_P10_Geometri_SIMUTEH.ipynb` | Pelurusan nampan: galat sudut sekitar 2,7 px, IoU daun 0,99; perbaikan kanal S untuk kondisi bayangan: 12/12 berhasil. Penjajaran SIFT 82% -> 100% dengan pola acuan (ORB 60% -> 98%). Syarat mutu tanpa lolos gagal: inlier >= 50 dan rasio >= 0,98. Foto berkala: 3 dari 3 bercak baru terdeteksi. |
-| P11 KNN dan SVM | `Praktikum_P11_Klasifikasi_SIMUTEH.ipynb` | SVM linear C = 1 dengan 6 fitur terpilih: F1 makro CV 0,987, uji tahap 2 0,967, 60 citra P1-P10 0,967. Kebocoran foto ulang: semua fitur + KNN k=1 selisih palsu 0,300. Kekeliruan: bercak palsu kecil di tulang daun pada daun sehat. |
-| P12 CNN | `Praktikum_P12_CNN_SIMUTEH.ipynb` | F1 makro uji: SVM P11 0,967, TL MobileNetV2 fine-tuning 0,917, TL kepala saja 0,901, CNN + augmentasi 0,728, CNN dari awal 0,677. Keputusan: SVM fitur rekayasa sebagai pengklasifikasi utama, TL sebagai pembanding. |
+Notebook ada langsung di folder `Tugas_SIMUTEH_P7-P12/`, sedangkan tabel, gambar, dan parameter keluarannya ada di
+`Tugas_SIMUTEH_P7-P12/hasil/<pertemuan>/` (diambil dari `Kode_Pxx_2330511016.zip` hasil Colab).
+
+| Pertemuan | Notebook | Hasil | Temuan utama |
+|---|---|---|---|
+| P7 Segmentasi | `Praktikum_P7_Segmentasi_SIMUTEH.ipynb` | `hasil/P7/` | Mask daun terbaik: Otsu kanal S + dirapikan, IoU 0,995 (kondisi terburuk kontras rendah 0,989). Watershed berbasis jarak (jarak_min 5) menurunkan galat jumlah bercak (MAE 0,75 -> 0,35). Rangkaian P7 vs P6: galat jumlah 0,517 -> 0,233, galat persen 0,253 -> 0,191, IoU bercak 0,736 -> 0,771; akurasi kelas tetap 0,917. |
+| P9 Ekstraksi fitur | `Praktikum_P9_Fitur_SIMUTEH.ipynb` | `hasil/P9/` | 54 fitur. F_kelas tertinggi: jumlah_bercak (7,11). Rerata warna dikuasai cahaya (rerata_S: F_kondisi 23,1, F_kelas 0,001). HOG lebih mengikuti arah daun daripada kelas (korelasi 0,82 vs 0,03). Fitur terpilih saya: jumlah_bercak, rerata_luas_bercak, persen_kuning, hue01, simpang_H, simpang_R. |
+| P10 Geometri | `Praktikum_P10_Geometri_SIMUTEH.ipynb` | `hasil/P10/` | Pelurusan nampan: galat sudut sekitar 2,7 px, IoU daun 0,99; perbaikan kanal S untuk kondisi bayangan: 12/12 berhasil. Penjajaran SIFT 82% -> 100% dengan pola acuan (ORB 60% -> 98%). Syarat mutu tanpa lolos gagal: inlier >= 50 dan rasio >= 0,98. Foto berkala: 3 dari 3 bercak baru terdeteksi. |
+| P11 KNN dan SVM | `Praktikum_P11_Klasifikasi_SIMUTEH.ipynb` | `hasil/P11/` | SVM linear C = 1 dengan 6 fitur terpilih: F1 makro CV 0,987, uji tahap 2 0,967, 60 citra P1-P10 0,967. Kebocoran foto ulang: semua fitur + KNN k=1 selisih palsu 0,300. Kekeliruan: bercak palsu kecil di tulang daun pada daun sehat. |
+| P12 CNN | `Praktikum_P12_CNN_SIMUTEH.ipynb` | `hasil/P12/` | F1 makro uji: SVM P11 0,967, TL MobileNetV2 fine-tuning 0,917, TL kepala saja 0,901, CNN + augmentasi 0,728, CNN dari awal 0,677. Keputusan: SVM fitur rekayasa sebagai pengklasifikasi utama, TL sebagai pembanding. |
 
 Tag `v0.4-segmentasi` sampai `v0.7-klasifikasi` menyimpan versi latihan awal P7-P11 (sebelum template dosen tersedia).
-Tag `v0.8-cnn` memuat versi akhir dengan notebook template dosen.
+Tag `v0.8-cnn` memuat versi akhir dengan notebook template dosen dan hasilnya.
 
 ## Status Portofolio
 
@@ -134,10 +137,12 @@ Tag `v0.8-cnn` memuat versi akhir dengan notebook template dosen.
 |---|---|
 | P1-P4 | Selesai (laporan, slide, notebook B1-B5) |
 | P5-P6 | Selesai (laporan, slide, notebook P5-P6) |
-| P7, P9, P10, P11, P12 | Selesai. Notebook template dosen dijalankan dari awal (Runtime > Run all) di Google Colab tanpa galat; semua TUGAS dan Jawaban Analisis terisi |
+| P7, P9, P10, P11, P12 | Selesai. Notebook template dosen dijalankan dari awal (Runtime > Run all) di Google Colab tanpa galat; semua TUGAS dan Jawaban Analisis terisi; hasil keluaran ada di `Tugas_SIMUTEH_P7-P12/hasil/` |
 
 Catatan:
+- Folder `hasil/` di folder utama berisi hasil P1-P6 saja. Hasil P7-P12 sengaja dipisah karena template dosen memakai nama berkas parameter yang sama (`param_praproses.json`, `param_bercak.json`) dengan isi berbeda.
 - P7, sel persiapan (Bagian 0): baris penulisan SEED ke `buat_dataset_sintetis.py` dipindahkan ke luar blok `if`, karena tanpa itu `bercak_asli()` pada Langkah 4.3 memakai SEED 1234 bila notebook dijalankan untuk kedua kalinya.
+- Berkas `model_tl_p12.keras` (sekitar 22 MB) tidak disimpan di repository (diabaikan `.gitignore`); berkas itu dibuat ulang bila notebook P12 dijalankan.
 - Hasil CNN dan transfer learning (P12) dapat sedikit berbeda bila dijalankan ulang, karena pelatihan TensorFlow tidak sepenuhnya deterministik.
 - Dataset bersifat sintetis dan tidak dimaksudkan sebagai acuan diagnosis penyakit tanaman.
 

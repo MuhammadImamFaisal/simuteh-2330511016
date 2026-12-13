@@ -1,0 +1,9 @@
+citra,versi,detektor,jumlah titik,nampan,daun sehat,sekitar bercak,waktu (ms)
+teh_041 (berat),mentah,ORB,500,0.02,0.02,0.95,9.1
+teh_041 (berat),mentah,SIFT,279,0.22,0.32,0.46,106.9
+teh_041 (berat),praproses,ORB,494,0.01,0.03,0.96,5.6
+teh_041 (berat),praproses,SIFT,130,0.12,0.15,0.72,77.3
+teh_001 (sehat),mentah,ORB,45,0.13,0.87,0.0,4.4
+teh_001 (sehat),mentah,SIFT,202,0.44,0.56,0.0,78.8
+teh_001 (sehat),praproses,ORB,31,0.1,0.9,0.0,4.4
+teh_001 (sehat),praproses,SIFT,64,0.39,0.61,0.0,72.2

@@ -1,0 +1,6 @@
+Pertimbangan,Kondisi proyek,Bukti dari P11-P12
+Ketersediaan data,60 daun latih per kelas (sintetis),"F1 pada 10 daun per kelas: SVM 0.98, TL 0.81, CNN dari awal 0.29"
+Sumber daya komputasi,laptop atau Colab CPU; GPU tidak selalu ada,waktu latih SVM 1 detik vs TL fine-tuning 26 detik
+Interpretabilitas,petani dan pengepul perlu alasan penurunan mutu,SVM: persen bercak dan jumlah bercak dapat ditunjukkan langsung; CNN: perlu peta oklusi (Langkah 5.3)
+Kinerja pada data uji,pembagian data identik dengan P11,F1 makro SVM 0.967; TL fine-tuning 0.917
+Keputusan kelompok,SVM fitur rekayasa (P11) sebagai pengklasifikasi utama,"F1 uji SVM 0.967 tidak kalah dari TL fine-tuning 0.917, paling hemat data, dilatih dalam hitungan detik di CPU, dan alasannya (persen serta jumlah bercak) bisa ditunjukkan ke petani; transfer learning disimpan sebagai pembanding dan diuji ulang saat foto nyata tersedia"

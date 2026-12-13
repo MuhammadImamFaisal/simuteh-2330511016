@@ -1,0 +1,11 @@
+{
+  "fitur_terpilih": [
+    "jumlah_bercak",
+    "rerata_luas_bercak",
+    "persen_kuning",
+    "hue01",
+    "simpang_H",
+    "simpang_R"
+  ],
+  "kriteria": "F_kelas >= 1; F_kelas/F_kondisi >= 5; |r| <= 0,95"
+}
