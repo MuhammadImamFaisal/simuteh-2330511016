@@ -128,7 +128,6 @@ Notebook ada langsung di folder `Tugas_SIMUTEH_P7-P12/`, sedangkan tabel, gambar
 | P11 KNN dan SVM | `Praktikum_P11_Klasifikasi_SIMUTEH.ipynb` | `hasil/P11/` | SVM linear C = 1 dengan 6 fitur terpilih: F1 makro CV 0,987, uji tahap 2 0,967, 60 citra P1-P10 0,967. Kebocoran foto ulang: semua fitur + KNN k=1 selisih palsu 0,300. Kekeliruan: bercak palsu kecil di tulang daun pada daun sehat. |
 | P12 CNN | `Praktikum_P12_CNN_SIMUTEH.ipynb` | `hasil/P12/` | F1 makro uji: SVM P11 0,967, TL MobileNetV2 fine-tuning 0,917, TL kepala saja 0,901, CNN + augmentasi 0,728, CNN dari awal 0,677. Keputusan: SVM fitur rekayasa sebagai pengklasifikasi utama, TL sebagai pembanding. |
 
-Tag `v0.4-segmentasi` sampai `v0.7-klasifikasi` menyimpan versi latihan awal P7-P11 (sebelum template dosen tersedia).
 Tag `v0.8-cnn` memuat versi akhir dengan notebook template dosen dan hasilnya.
 
 ## Status Portofolio
