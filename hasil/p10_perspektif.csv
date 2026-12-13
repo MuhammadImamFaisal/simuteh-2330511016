@@ -1,0 +1,6 @@
+,0
+selisih rerata foto miring vs asli,68.959
+selisih rerata hasil lurus vs asli,2.254
+IoU mask daun miring vs asli,0.666
+IoU mask daun lurus vs asli,0.997
+rasio luas daun miring/asli,0.666

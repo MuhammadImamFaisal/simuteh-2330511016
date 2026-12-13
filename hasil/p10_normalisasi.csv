@@ -1,0 +1,10 @@
+,0
+galat jumlah bercak (normalisasi),0.05
+galat jumlah bercak (resize naif),0.08333333333333333
+galat persen bercak (normalisasi),0.028045948076068573
+skala rerata normalisasi,0.29554019697062966
+skala resize naif (x / y),"0,200 / 0,267"
+diameter bercak ringan setelah normalisasi (px),1.8–4.1
+diameter bercak ringan setelah resize naif (px),"1,2–2,8 (x) / 1,6–3,7 (y)"
+"porsi bingkai berisi daun, naif (%)",23.78753662109375
+"porsi bingkai berisi daun, normalisasi (%)",38.7384033203125

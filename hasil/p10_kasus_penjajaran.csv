@@ -1,0 +1,6 @@
+,titik1,titik2,pasangan_baik,inlier,rasio_inlier,galat_reproyeksi,layak dipakai
+"foto sama, homografi + 10% terang",859,806,396,389,0.982,0.96,True
+"foto sama, kondisi gelap (gamma 2,2)",859,1396,322,317,0.984,1.03,True
+"foto sama, diputar 90°",859,859,859,859,1.0,0.63,True
+daun berbeda (teh_041 vs teh_042),859,873,26,7,0.269,0.72,False
+daun berbeda (teh_041 vs teh_011),859,96,12,5,0.417,0.7,False
