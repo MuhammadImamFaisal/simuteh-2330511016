@@ -134,7 +134,7 @@ Catatan: notebook dijalankan di Windows dengan OpenCV 4.12, scikit-learn 1.9, da
 
 ## Pemakaian Bantuan AI
 
-Dalam pengerjaan P7–P12, saya sesekali menggunakan bantuan AI (Claude, Anthropic) untuk mencari referensi, memahami beberapa konsep, serta membantu ketika menemukan kendala dalam penulisan atau perbaikan kode.
+Dalam pengerjaan P7–P12, saya sesekali menggunakan bantuan AI Claude untuk mencari referensi, memahami beberapa konsep, serta membantu ketika menemukan kendala dalam penulisan atau perbaikan kode.
 
 Proses pengerjaan praktikum, mulai dari menjalankan notebook, menguji setiap tahapan, memeriksa hasil, hingga menganalisis keluaran, saya lakukan sendiri menggunakan SEED 1016. Saran dari AI saya gunakan sebagai bahan pertimbangan dan saya sesuaikan kembali dengan kebutuhan serta hasil pengujian.
 
